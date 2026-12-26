@@ -7,7 +7,7 @@ package model.ticket;
  */
 
 public class TicketException extends Exception{
-    public TicketException(String messag){
+    public TicketException(String message){
         super(message);
     }
 }
