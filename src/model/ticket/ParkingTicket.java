@@ -73,7 +73,7 @@ public void markAsPaid() throws TicketException {
     paid = true;
 }
 
-protected long getParckedSeconds() throws TicketException{
+protected long getParkedSeconds() throws TicketException{
 
     if(!isClosed()){
         throw new TicketException("Cannot calculate fee before closing the ticket.");
