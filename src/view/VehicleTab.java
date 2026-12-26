@@ -70,7 +70,7 @@ public class VehicleTab extends Tab {
         root.setPadding(new Insets(10));
         setContent(root);
 
-        // Observer: the list reloads whenever vehicle data changes.
+       
         controller.addObserver(dataType -> {
             if ("vehicles".equals(dataType)) {
                 refresh();
@@ -114,7 +114,7 @@ public class VehicleTab extends Tab {
         }
     }
 
-    /** Reloads the list from the DataStore. */
+    
     public void refresh() {
         vehicleList.getItems().setAll(controller.getVehicles());
     }

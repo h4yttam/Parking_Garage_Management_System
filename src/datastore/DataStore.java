@@ -42,7 +42,7 @@ public class DataStore implements Subject {
         return instance;
     }
 
-    // ---------- Observer methods ----------
+   
     @Override
     public void addObserver(DataObserver observer) {
         if (observer != null && !observers.contains(observer)) {
@@ -126,7 +126,7 @@ public class DataStore implements Subject {
         return new ArrayList<>(vehicles);
     }
 
-    // ---------- Parking spots ----------
+    
     public void addParkingSpot(ParkingSpot spot) throws ParkingSpotException {
         if (spot == null) {
             throw new ParkingSpotException("No parking spot was given.");
@@ -171,7 +171,7 @@ public class DataStore implements Subject {
         return new ArrayList<>(spots);
     }
 
-    // ---------- Parking tickets ----------
+    
     public void addTicket(ParkingTicket ticket) throws TicketException {
         if (ticket == null) {
             throw new TicketException("No ticket was given.");
@@ -239,10 +239,7 @@ public class DataStore implements Subject {
         return new ArrayList<>(tickets);
     }
 
-    /**
-     * Calculates outstanding fees using each ticket's overridden calculateFee method.
-     * The result is for closed tickets that have not been paid.
-     */
+    
     public double getExpectedRevenue() {
         double total = 0.0;
         for (ParkingTicket ticket : tickets) {
@@ -253,8 +250,7 @@ public class DataStore implements Subject {
         return total;
     }
 
-    // ---------- Payments ----------
-    /** Processes a new payment, then stores it only after successful processing. */
+    
     public void processAndAddPayment(Payment payment) throws PaymentException {
         checkNewPayment(payment);
         payment.processPayment();
@@ -266,7 +262,7 @@ public class DataStore implements Subject {
         notifyObservers("tickets");
     }
 
-    /** Stores a payment loaded from file; its ticket must already be restored as paid. */
+    
     public void addPayment(Payment payment) throws PaymentException {
         checkPaymentRecord(payment);
         if (!payment.getTicket().isPaid()) {
@@ -323,10 +319,7 @@ public class DataStore implements Subject {
         return paymentMap.get(paymentId.trim());
     }
 
-    /**
-     * Removes a payment record and returns its ticket to the unpaid state.
-     * This is a project-level reversal; it does not represent a real bank refund.
-     */
+    
     public void deletePayment(String paymentId) throws PaymentException {
         Payment payment = getPayment(paymentId);
         if (payment == null) {

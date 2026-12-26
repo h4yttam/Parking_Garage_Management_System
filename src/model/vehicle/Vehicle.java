@@ -31,7 +31,7 @@ public abstract class Vehicle implements Describable {
         return brand;
     }
 
-    /* Identity fields are set only during construction. This protects DataStore keys. */
+    
     private void setVehicleId(String vehicleId) throws VehicleException {
         if (vehicleId == null || vehicleId.trim().isEmpty()) {
             throw new VehicleException("Vehicle ID cannot be empty.");
