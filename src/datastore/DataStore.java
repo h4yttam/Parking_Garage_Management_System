@@ -14,9 +14,10 @@ import model.vehicle.VehicleException;
 import observer.DataObserver;
 import observer.Subject;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public class DataStore implements Subject {
     private static DataStore instance;
 
@@ -240,7 +241,7 @@ public class DataStore implements Subject {
     }
 
     
-    public double getExpectedRevenue() {
+    public double getExpectedRevenue() throws TicketException {
         double total = 0.0;
         for (ParkingTicket ticket : tickets) {
             if (ticket.isClosed() && !ticket.isPaid()) {
@@ -320,20 +321,15 @@ public class DataStore implements Subject {
     }
 
     
-    public void deletePayment(String paymentId) throws PaymentException {
-        Payment payment = getPayment(paymentId);
-        if (payment == null) {
-            throw new PaymentException("Payment not found.");
-        }
+   public void deletePayment(String paymentId) throws PaymentException {
+    Payment payment = getPayment(paymentId);
 
-        ParkingTicket ticket = payment.getTicket();
-        ticket.markUnpaid();
-        payments.remove(payment);
-        paymentMap.remove(payment.getPaymentId().trim());
-        notifyObservers("payments");
-        notifyObservers("tickets");
+    if (payment == null) {
+        throw new PaymentException("Payment not found.");
     }
 
+    throw new PaymentException("Completed payments cannot be deleted.");
+    }
     public ArrayList<Payment> getPayments() {
         return new ArrayList<>(payments);
     }

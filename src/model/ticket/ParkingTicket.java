@@ -12,24 +12,39 @@ import model.parking.ParkingSpot;
  */
 
 public abstract class ParkingTicket{
-    private String ticketId;
-    private Vehicle vehicle;
-    private ParkingSpot parkingSpot;
-    private LocalDateTime entryTime;
+    private final String ticketId;
+    private final Vehicle vehicle;
+    private final ParkingSpot parkingSpot;
+    private final LocalDateTime entryTime;
     private LocalDateTime exitTime;
     private boolean paid;
 
 public ParkingTicket(  String ticketId, Vehicle vehicle,ParkingSpot parkingSpot,
                         LocalDateTime entryTime  )throws TicketException{
 
-    setTicketId(ticketId);  
-    setVehicle(vehicle);
-    setParkingSpot(parkingSpot);
-    setEntryTime(entryTime);
+    if (ticketId == null || ticketId.trim().isEmpty()) {
+    throw new TicketException("Ticket ID cannot be empty.");
+    }
+   this.ticketId = ticketId.trim();
 
-    this.exitTime = null ;
-    this.paid = false ;
-}
+    if (vehicle == null) {
+    throw new TicketException("Vehicle cannot be null.");
+    }
+    this.vehicle = vehicle;
+
+    if (parkingSpot == null) {
+    throw new TicketException("Parking spot cannot be null.");
+    }
+    this.parkingSpot = parkingSpot;
+
+   if (entryTime == null) {
+    throw new TicketException("Entry time cannot be null.");
+    }
+    this.entryTime = entryTime;
+
+    this.exitTime = null;
+    this.paid = false;
+    }
 
 public abstract double calculateFee() throws TicketException;
 
@@ -106,50 +121,6 @@ public LocalDateTime getEntryTime(){
 
 public LocalDateTime getExitTime(){
     return exitTime;
-}
-
-public void setTicketId(String ticketId) throws TicketException {
-
-    if(ticketId == null || ticketId.trim().isEmpty()){
-        throw new TicketException("Ticket ID cannot be empty.");
-    }
-    this.ticketId= ticketId.trim();
-}
-
-public void setVehicle(Vehicle vehicle) throws TicketException {
-    if(isClosed()){
-        throw new TicketException("Cannot change vehicle after ticket closure.");
-    }
-
-    if (vehicle == null){
-        throw new TicketException("Vehicle cannot be null.");
-    }
-
-    this.vehicle = vehicle ;
-}
-
-public void setParkingSpot(ParkingSpot parkingSpot) throws TicketException {
-    if (isClosed()){
-        throw new TicketException("cannot change parking spot after ticket closure.");
-    }
-
-    if(parkingSpot == null){
-        throw new TicketException("Parking spot cannot be null.");
-    }
-
-    this.parkingSpot = parkingSpot;
-}
-
-public void setEntryTime(LocalDateTime entryTime) throws TicketException {
-    if(isClosed()){
-        throw new TicketException("Cannot change entry time ticket closure.");
-    }
-
-    if(entryTime == null){
-        throw new TicketException("Entry time cannot be null.");
-    }
-
-    this.entryTime = entryTime ;
 }
 
 @Override

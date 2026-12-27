@@ -1,8 +1,9 @@
 package model.vehicle;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public class Motorcycle extends Vehicle {
     private static final int MAX_CAPACITY = 2500;
     private static final int SMALL_ENGINE_LIMIT = 250;

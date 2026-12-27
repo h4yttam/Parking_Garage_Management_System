@@ -15,9 +15,9 @@ import javafx.scene.layout.VBox;
 import model.vehicle.Vehicle;
 import model.vehicle.VehicleException;
 
-
-
-  @author Laith Fararjeh
+/** 
+*@author Laith Fararjeh
+*/
 
 public class VehicleTab extends Tab {
     private ComboBox<String> typeBox = new ComboBox<>();

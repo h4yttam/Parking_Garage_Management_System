@@ -1,8 +1,9 @@
 package model.vehicle;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public class Car extends Vehicle {
     private static final int MIN_DOORS = 2;
     private static final int MAX_DOORS = 5;

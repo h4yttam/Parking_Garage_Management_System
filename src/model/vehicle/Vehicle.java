@@ -3,9 +3,10 @@ package model.vehicle;
 import java.util.Locale;
 import model.Describable;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public abstract class Vehicle implements Describable {
     private static final double BASE_HOURLY_RATE = 10.0;
 

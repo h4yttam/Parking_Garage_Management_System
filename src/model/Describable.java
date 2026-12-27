@@ -1,8 +1,9 @@
 package model;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public interface Describable {
     String getDescription();
 }

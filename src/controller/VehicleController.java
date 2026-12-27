@@ -9,9 +9,10 @@ import model.vehicle.Vehicle;
 import model.vehicle.VehicleException;
 import observer.DataObserver;
 
+/** 
+*@author Laith Fararjeh
+*/
 
-  @author Laith Fararjeh
- 
 public class VehicleController {
     private DataStore dataStore;
 
