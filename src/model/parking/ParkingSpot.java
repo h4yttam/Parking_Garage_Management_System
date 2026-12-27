@@ -2,7 +2,7 @@ package model.parking;
 
 import model.vehicle.*;
 
-/** @author Ikram */
+/** @author Ikram Achir 22311184 */
 public abstract class ParkingSpot {
     private String spotId;
     private boolean available = true;
