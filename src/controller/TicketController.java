@@ -19,8 +19,14 @@ public class TicketController {
     public TicketController(){
     dataStore = DataStore.getInstance();
     }
+    public ArrayList<Vehicle> getVehicles() {
+    return dataStore.getVehicles();
+    }
 
-public void addTicket(String type,String ticketId,String vehicleId,String spotId) throws TicketException, VehicleException ,ParkingSpotException{
+    public ArrayList<ParkingSpot> getParkingSpots() {
+    return dataStore.getParkingSpots();
+    }
+    public void addTicket(String type,String ticketId,String vehicleId,String spotId) throws TicketException, VehicleException ,ParkingSpotException{
     
     Vehicle vehicle = dataStore.getVehicle(vehicleId);
 
@@ -53,9 +59,9 @@ public void addTicket(String type,String ticketId,String vehicleId,String spotId
         spot.release();
         throw ex;
     }
-}
+    }
 
-public void closeTicket(String ticketId) throws TicketException {
+    public void closeTicket(String ticketId) throws TicketException {
     
     ParkingTicket ticket = dataStore.getTicket(ticketId);
 
@@ -67,21 +73,21 @@ public void closeTicket(String ticketId) throws TicketException {
 
     dataStore.notifyObservers("tickets");
     dataStore.notifyObservers("spots");
-}
+    }
 
-public void deleteTicket (String ticketId) throws TicketException {
+    public void deleteTicket (String ticketId) throws TicketException {
     dataStore.deleteTicket(ticketId);
-}
+    }
 
-public ArrayList <ParkingTicket> getTickets(){
+    public ArrayList <ParkingTicket> getTickets(){
     return dataStore.getTickets();
-}
+    }   
 
-public double getExpectedRevenue() throws TicketException{
+    public double getExpectedRevenue() throws TicketException{
     return dataStore.getExpectedRevenue();
-}
+    }
 
-public void addObserver(DataObserver observer){
+    public void addObserver(DataObserver observer){
     dataStore.addObserver(observer);
-}   
+    }   
 }
