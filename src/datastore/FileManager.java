@@ -1,9 +1,5 @@
 package datastore;
 
-/**
- * @author Haitam Bouzid 22312046
- */
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -13,21 +9,20 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-
 import model.vehicle.Vehicle;
 import model.vehicle.Car;
 import model.vehicle.Motorcycle;
-import model.vehicle.VehicleException;
-
 import model.parking.ParkingSpot;
 import model.parking.RegularSpot;
 import model.parking.ReservedSpot;
-import model.parking.ParkingSpotException;
-
 import model.ticket.ParkingTicket;
 import model.ticket.HourlyTicket;
 import model.ticket.DailyTicket;
-import model.ticket.TicketException;
+
+/**
+ * @author Haitam Bouzid 22312046
+ */
+
 
 public class FileManager {
 
