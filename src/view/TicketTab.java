@@ -70,7 +70,12 @@ public class TicketTab extends Tab{
             }
         });
 
-        table.getColumns().addAll(idCol, typeCol, vehicleCol, spotCol, statusCol, feeCol);
+        table.getColumns().add(idCol);
+        table.getColumns().add(typeCol);
+        table.getColumns().add(vehicleCol);
+        table.getColumns().add(spotCol);
+        table.getColumns().add(statusCol);
+        table.getColumns().add(feeCol);
 
         Button addButton = new Button("Add");
         addButton.setOnAction(e -> onAdd());
