@@ -13,6 +13,10 @@ import model.vehicle.Vehicle;
 import model.vehicle.VehicleException;
 import observer.DataObserver;
 
+/**
+ * @author Haitam Bouzid 22312046
+ */
+
 public class TicketController {
     private final DataStore dataStore;
 

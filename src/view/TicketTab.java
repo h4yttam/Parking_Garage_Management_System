@@ -11,6 +11,10 @@ import model.parking.ParkingSpot;
 import model.vehicle.VehicleException;
 import model.parking.ParkingSpotException;
 
+/**
+ * @author Haitam Bouzid 22312046
+ */
+
 public class TicketTab extends Tab{
     
     private final TicketController controller;
