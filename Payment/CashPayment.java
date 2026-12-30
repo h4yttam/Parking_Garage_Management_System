@@ -2,7 +2,8 @@ package model.payment;
 
 public class CashPayment extends Payment {
     private final double cashTendered;
-
+ 
+    /** @author Hassan Elbouchouari 22309226 */
     public CashPayment(
             String ticketId,
             String plateNumber,

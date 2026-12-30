@@ -3,7 +3,7 @@ package model.payment;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-
+      /** @author Hassan Elbouchouari 22309226 */
 public class CardPayment extends Payment {
     private final String cardNumber;
     private final String cardHolderName;

@@ -3,6 +3,7 @@ package model.payment;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/** @author Hassan Elbouchouari 22309226 */
 public abstract class Payment {
     private final String paymentId;
     private final String ticketId;
