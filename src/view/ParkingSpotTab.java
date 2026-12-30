@@ -24,6 +24,19 @@ public class ParkingSpotTab extends Tab {
         reservedPlateField.setPromptText("Reserved vehicle plate");
         typeBox.getItems().addAll("Regular", "Reserved");
         typeBox.setValue("Regular");
+        reservationNameField.setVisible(false);
+        reservationNameField.setManaged(false);
+        reservedPlateField.setVisible(false);
+        reservedPlateField.setManaged(false);
+
+        typeBox.setOnAction(e -> {boolean reserved = "Reserved".equals(typeBox.getValue());
+
+        reservationNameField.setVisible(reserved);
+        reservationNameField.setManaged(reserved);
+
+         reservedPlateField.setVisible(reserved);
+        reservedPlateField.setManaged(reserved);
+    });
 
         TableColumn<ParkingSpot, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getSpotId()));
@@ -84,7 +97,7 @@ public class ParkingSpotTab extends Tab {
     }
 
     public void refresh() {
-        table.getItems().setAll(spots);
+    table.getItems().setAll(controller.getParkingSpots());
     }
 
     private void showError(String message) {
