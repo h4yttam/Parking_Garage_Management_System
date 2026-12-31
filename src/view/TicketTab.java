@@ -27,6 +27,7 @@ public class TicketTab extends Tab{
 
     public TicketTab() {
         super("Ticket Management");
+        setClosable(false);
 
         controller = new TicketController();
 

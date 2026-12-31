@@ -17,6 +17,7 @@ public class ParkingSpotTab extends Tab {
 
     public ParkingSpotTab() {
         super("Parking Spots");
+        setClosable(false);
         controller = new ParkingSpotController();
 
         idField.setPromptText("Spot ID");
