@@ -1,50 +1,33 @@
+
 package model.payment;
 
+import model.ticket.ParkingTicket;
+
+/**
+ * Represents a cash payment.
+ * @author Hassan Elbouchouari 22309226 
+ */
 public class CashPayment extends Payment {
-    private final double cashTendered;
- 
-    /** @author Hassan Elbouchouari 22309226 */
+
     public CashPayment(
-            String ticketId,
-            String plateNumber,
-            String spotId,
-            double amountDue,
-            double cashTendered
-    ) {
-        super(
-                ticketId,
-                plateNumber,
-                spotId,
-                amountDue,
-                cashTendered,
-                Math.round((cashTendered - amountDue) * 100.0) / 100.0,
-                PaymentStatus.PENDING,
-                "CASH"
-        );
-        this.cashTendered = cashTendered;
+        String paymentId,ParkingTicket ticket,double ticketFee,double processingFee, double totalAmount,java.time.LocalDateTime paymentDate,String paymentStatus) throws PaymentException {
+
+         super(paymentId, ticket, ticketFee, processingFee,totalAmount, paymentDate, paymentStatus);
+    }
+
+
+    public CashPayment(model.ticket.ParkingTicket ticket)
+            throws PaymentException {
+        super(ticket);
     }
 
     @Override
-    public String getMethodName() {
-        return "CASH";
+    public double calculateProcessingFee() {
+        return 0.0;
     }
 
     @Override
-    public void validateAndAuthorize() throws PaymentException {
-        if (getAmountDue() <= 0) {
-            throw new PaymentException("INVALID_AMOUNT", "Amount due must be greater than 0.");
-        }
-        if (cashTendered < getAmountDue()) {
-            double shortfall = getAmountDue() - cashTendered;
-            throw new PaymentException(
-                    "INSUFFICIENT_CASH",
-                    String.format("Insufficient cash. Short by $%.2f.", shortfall)
-            );
-        }
-        setStatus(PaymentStatus.COMPLETED);
-    }
-
-    public double getCashTendered() {
-        return cashTendered;
+    public void processPayment() throws PaymentException {
+        completePayment();
     }
 }

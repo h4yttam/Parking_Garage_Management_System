@@ -252,25 +252,41 @@ public class DataStore implements Subject {
     }
 
     
-    public void processAndAddPayment(Payment payment) throws PaymentException {
-        checkNewPayment(payment);
-        payment.processPayment();
-        if (!payment.getTicket().isPaid()) {
-            throw new PaymentException("Payment was not completed: the ticket is still unpaid.");
-        }
-        storePayment(payment);
-        notifyObservers("payments");
-        notifyObservers("tickets");
+    public void processAndAddPayment(Payment payment)
+        throws PaymentException {
+
+    checkNewPayment(payment);
+
+    payment.processPayment();
+
+    if (!payment.getTicket().isPaid()) {
+        throw new PaymentException(
+                "Payment was not completed: the ticket is still unpaid.");
+    }
+
+    storePayment(payment);
+
+    notifyObservers("payments");
+    notifyObservers("tickets");
     }
 
     
     public void addPayment(Payment payment) throws PaymentException {
-        checkPaymentRecord(payment);
-        if (!payment.getTicket().isPaid()) {
-            throw new PaymentException("A loaded payment must reference a paid ticket.");
-        }
-        storePayment(payment);
-        notifyObservers("payments");
+
+    checkPaymentRecord(payment);
+
+    if (!payment.getTicket().isPaid()) {
+        throw new PaymentException(
+                "A loaded payment must reference a paid ticket.");
+    }
+
+    if (!"Completed".equals(payment.getPaymentStatus())) {
+        throw new PaymentException(
+                "Only completed payments can be loaded.");
+    }
+
+    storePayment(payment);
+    notifyObservers("payments");
     }
 
     private void checkNewPayment(Payment payment) throws PaymentException {

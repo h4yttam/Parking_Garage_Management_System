@@ -22,6 +22,34 @@ public abstract class Payment {
     private final LocalDateTime paymentDate;
     private String paymentStatus;
 
+    protected Payment(String paymentId,ParkingTicket ticket,double ticketFee,double processingFee,double totalAmount,LocalDateTime paymentDate,String paymentStatus) throws PaymentException {
+
+    if (paymentId == null || paymentId.trim().isEmpty()) {
+        throw new PaymentException("Payment ID cannot be empty.");
+    }
+
+    if (ticket == null || paymentDate == null) {
+        throw new PaymentException("Invalid payment record.");
+    }
+
+    if (!Double.isFinite(ticketFee) || ticketFee < 0|| !Double.isFinite(processingFee) || processingFee < 0 || !Double.isFinite(totalAmount) || totalAmount < 0) {
+        throw new PaymentException("Invalid payment amounts.");
+    }
+
+    if (!"Completed".equals(paymentStatus)) {
+        throw new PaymentException("Invalid payment status.");
+    }
+
+    this.paymentId = paymentId.trim();
+    this.ticket = ticket;
+    this.ticketFee = ticketFee;
+    this.processingFee = processingFee;
+    this.totalAmount = totalAmount;
+    this.paymentDate = paymentDate;
+    this.paymentStatus = paymentStatus;
+    }
+
+
     public Payment(ParkingTicket ticket) throws PaymentException {
 
         if (ticket == null) {

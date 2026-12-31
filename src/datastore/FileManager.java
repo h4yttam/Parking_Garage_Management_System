@@ -18,6 +18,9 @@ import model.parking.ReservedSpot;
 import model.ticket.ParkingTicket;
 import model.ticket.HourlyTicket;
 import model.ticket.DailyTicket;
+import model.payment.Payment;
+import model.payment.CashPayment;
+import model.payment.CardPayment;
 
 /**
  * @author Haitam Bouzid 22312046
@@ -31,7 +34,8 @@ public class FileManager {
     private static final String VEHICLES_FILE = DATA_FOLDER + "/vehicles.csv";
     private static final String SPOTS_FILE = DATA_FOLDER + "/parking_spots.csv";
     private static final String TICKETS_FILE = DATA_FOLDER + "/tickets.csv";
-
+    private static final String PAYMENTS_FILE = DATA_FOLDER + "/payments.csv";
+   
     private final DataStore dataStore;
 
     public FileManager() {
@@ -39,26 +43,27 @@ public class FileManager {
     }
 
     public void saveAll() throws IOException {
-        Files.createDirectories(Paths.get(DATA_FOLDER));
+    Files.createDirectories(Paths.get(DATA_FOLDER));
 
-        saveVehicles();
-        saveParkingSpots();
-        saveTickets();
+    saveVehicles();
+    saveParkingSpots();
+    saveTickets();
+    savePayments();
     }
 
 
-    public void loadAll() throws IOException {
-        Files.createDirectories(Paths.get(DATA_FOLDER));
+   public void loadAll() throws IOException {
+    Files.createDirectories(Paths.get(DATA_FOLDER));
 
-        loadVehicles();
-        loadParkingSpots();
-        loadTickets();
+    loadVehicles();
+    loadParkingSpots();
+    loadTickets();
+    loadPayments();
     }
 
     public void saveVehicles() throws IOException {
 
-        try (BufferedWriter writer = Files.newBufferedWriter(
-                Paths.get(VEHICLES_FILE), StandardCharsets.UTF_8)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(VEHICLES_FILE), StandardCharsets.UTF_8)) {
 
             for (Vehicle vehicle : dataStore.getVehicles()) {
 
@@ -77,12 +82,7 @@ public class FileManager {
                     continue;
                 }
 
-                writeRow(writer,
-                        type,
-                        vehicle.getVehicleId(),
-                        vehicle.getPlateNumber(),
-                        vehicle.getBrand(),
-                        String.valueOf(extraValue));
+                writeRow(writer,type,vehicle.getVehicleId(),vehicle.getPlateNumber(),vehicle.getBrand(),String.valueOf(extraValue));
             }
         }
     }
@@ -95,8 +95,7 @@ public class FileManager {
             return;
         }
 
-        try (BufferedReader reader = Files.newBufferedReader(
-                file, StandardCharsets.UTF_8)) {
+        try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 
             String line;
 
@@ -137,8 +136,7 @@ public class FileManager {
 
     public void saveParkingSpots() throws IOException {
 
-        try (BufferedWriter writer = Files.newBufferedWriter(
-                Paths.get(SPOTS_FILE), StandardCharsets.UTF_8)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(SPOTS_FILE), StandardCharsets.UTF_8)) {
 
             for (ParkingSpot spot : dataStore.getParkingSpots()) {
 
@@ -146,19 +144,11 @@ public class FileManager {
 
                     ReservedSpot reserved = (ReservedSpot) spot;
 
-                    writeRow(writer,
-                            "Reserved",
-                            spot.getSpotId(),
-                            reserved.getReservationName(),
-                            reserved.getReservedPlateNumber());
+                    writeRow(writer,"Reserved",spot.getSpotId(),reserved.getReservationName(),reserved.getReservedPlateNumber());
 
                 } else if (spot instanceof RegularSpot) {
 
-                    writeRow(writer,
-                            "Regular",
-                            spot.getSpotId(),
-                            "",
-                            "");
+                    writeRow(writer,"Regular",spot.getSpotId(),"","");
                 }
             }
         }
@@ -194,10 +184,7 @@ public class FileManager {
                         spot = new RegularSpot(id);
 
                     } else if ("Reserved".equals(type)) {
-                        spot = new ReservedSpot(
-                                id,
-                                values.get(2),
-                                values.get(3));
+                        spot = new ReservedSpot(id,values.get(2),values.get(3));
 
                     } else {
                         throw new IllegalArgumentException("Unknown parking spot type.");
@@ -225,17 +212,105 @@ public class FileManager {
                     exitTime = ticket.getExitTime().toString();
                 }
 
-                writeRow(writer,
-                        ticket.getTicketType(),
-                        ticket.getTicketId(),
-                        ticket.getVehicle().getVehicleId(),
-                        ticket.getParkingSpot().getSpotId(),
-                        ticket.getEntryTime().toString(),
-                        exitTime,
-                        String.valueOf(ticket.isPaid()));
+                writeRow(writer,ticket.getTicketType(),ticket.getTicketId(),ticket.getVehicle().getVehicleId(),
+                        ticket.getParkingSpot().getSpotId(),ticket.getEntryTime().toString(),exitTime,String.valueOf(ticket.isPaid()));
             }
         }
     }
+
+    public void loadPayments() throws IOException {
+
+     Path file = Paths.get(PAYMENTS_FILE);
+
+    if (!Files.exists(file)) {
+        return;
+    }
+
+    try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+
+            try {
+                ArrayList<String> values = parseRow(line);
+
+                if (values.size() != 9) {
+                    throw new IllegalArgumentException("Invalid payment record.");
+                }
+
+                String type = values.get(0);
+                String paymentId = values.get(1);
+                String ticketId = values.get(2);
+
+                double ticketFee = Double.parseDouble(values.get(3));
+                double processingFee = Double.parseDouble(values.get(4));
+                double totalAmount = Double.parseDouble(values.get(5));
+
+                LocalDateTime paymentDate =
+                        LocalDateTime.parse(values.get(6));
+
+                String paymentStatus = values.get(7);
+                String cardDigits = values.get(8);
+
+                ParkingTicket ticket = dataStore.getTicket(ticketId);
+
+                if (ticket == null) {
+                    throw new IllegalArgumentException(
+                            "Payment references a missing ticket.");
+                }
+
+                Payment payment;
+
+                if ("Cash".equals(type)) {
+
+                    payment = new CashPayment(paymentId,ticket,ticketFee,processingFee,totalAmount, paymentDate,paymentStatus);
+
+                } else if ("Card".equals(type)) {
+
+                    payment = new CardPayment( paymentId,ticket, ticketFee, processingFee, totalAmount, paymentDate, paymentStatus, cardDigits);
+
+                } else {
+                    throw new IllegalArgumentException("Unknown payment type.");
+                }
+
+                dataStore.addPayment(payment);
+
+            } catch (Exception ex) {
+                System.err.println("Could not load payment: " + ex.getMessage());
+            }
+        }
+    }
+    }
+
+
+    public void savePayments() throws IOException {
+
+    try (BufferedWriter writer = Files.newBufferedWriter(
+            Paths.get(PAYMENTS_FILE), StandardCharsets.UTF_8)) {
+
+        for (Payment payment : dataStore.getPayments()) {
+
+            String type;
+            String cardDigits = "";
+
+            if (payment instanceof CardPayment) {
+                type = "Card";
+                cardDigits =((CardPayment) payment).getCardLastFourDigits();
+
+            } else if (payment instanceof CashPayment) {
+                type = "Cash";
+
+            } else {
+                continue;
+            }
+
+            writeRow(writer,type,payment.getPaymentId(),payment.getTicket().getTicketId(),String.valueOf(payment.getTicketFee()),String.valueOf(payment.getProcessingFee()),
+                    String.valueOf(payment.getTotalAmount()),payment.getPaymentDate().toString(),payment.getPaymentStatus(),cardDigits);
+             }
+        }
+    }
+
 
     public void loadTickets() throws IOException {
 
@@ -263,8 +338,7 @@ public class FileManager {
                     String vehicleId = values.get(2);
                     String spotId = values.get(3);
 
-                    LocalDateTime entryTime =
-                            LocalDateTime.parse(values.get(4));
+                    LocalDateTime entryTime =LocalDateTime.parse(values.get(4));
 
                     String exitValue = values.get(5);
                     boolean paid = Boolean.parseBoolean(values.get(6));
@@ -273,19 +347,16 @@ public class FileManager {
                     ParkingSpot spot = dataStore.getParkingSpot(spotId);
 
                     if (vehicle == null || spot == null) {
-                        throw new IllegalArgumentException(
-                                "Ticket references a missing vehicle or parking spot.");
+                        throw new IllegalArgumentException("Ticket references a missing vehicle or parking spot.");
                     }
 
                     ParkingTicket ticket;
 
                     if ("Hourly".equals(type)) {
-                        ticket = new HourlyTicket(
-                                ticketId, vehicle, spot, entryTime);
+                        ticket = new HourlyTicket(ticketId, vehicle, spot, entryTime);
 
                     } else if ("Daily".equals(type)) {
-                        ticket = new DailyTicket(
-                                ticketId, vehicle, spot, entryTime);
+                        ticket = new DailyTicket(ticketId, vehicle, spot, entryTime);
 
                     } else {
                         throw new IllegalArgumentException("Unknown ticket type.");
