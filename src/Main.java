@@ -38,6 +38,16 @@ public class Main extends Application {
 
         Scene scene = new Scene(tabPane, 1100, 700);
 
+        var css = getClass().getResource("/style.css");
+
+        if (css != null) {
+             scene.getStylesheets().add(css.toExternalForm());
+        }
+
+        primaryStage.setTitle("Parking Garage Management System");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
         primaryStage.setTitle("Parking Garage Management System");
         primaryStage.setScene(scene);
         primaryStage.show();
