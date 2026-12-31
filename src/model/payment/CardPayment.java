@@ -6,7 +6,7 @@ import model.ticket.ParkingTicket;
 /**
  * Represents a card payment.
  *
- * @author Hassan Elbouchouari 22309226 S
+ * @author Hassan Elbouchouari 22309226 
  */
 public class CardPayment extends Payment {
 

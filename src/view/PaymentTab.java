@@ -56,11 +56,15 @@ public class PaymentTab extends javafx.scene.control.Tab {
         cardDigitsField.setVisible(false);
         cardDigitsField.setManaged(false);
 
-        methodBox.setOnAction(e -> {
-            boolean isCard = "Card".equals(methodBox.getValue());
+        ticketBox.setOnAction(e -> updateFeeInformation());
 
-            cardDigitsField.setVisible(isCard);
-            cardDigitsField.setManaged(isCard);
+        methodBox.setOnAction(e -> {
+        boolean isCard = "Card".equals(methodBox.getValue());
+
+        cardDigitsField.setVisible(isCard);
+         cardDigitsField.setManaged(isCard);
+
+          updateFeeInformation();
         });
 
         createTable();
@@ -241,11 +245,7 @@ public class PaymentTab extends javafx.scene.control.Tab {
 
         table.getItems().setAll(controller.getPayments());
 
-        ticketBox.getItems().setAll(
-                controller.getTickets().stream()
-                        .filter(ticket ->
-                                ticket.isClosed() && !ticket.isPaid())
-                        .toList()
+        ticketBox.getItems().setAll(controller.getTickets().stream().filter(ticket -> ticket.isClosed() && !ticket.isPaid()).toList()
         );
 
         updateFeeInformation();
@@ -269,7 +269,7 @@ public class PaymentTab extends javafx.scene.control.Tab {
                     ? Math.round(ticketFee * 0.025 * 100.0) / 100.0
                     : 0.0;
 
-            double totalAmount = ticketFee + processingFee;
+           double totalAmount =  Math.round((ticketFee + processingFee) * 100.0) / 100.0;
 
             ticketFeeLabel.setText(
                     String.format("Ticket fee: %.2f", ticketFee));

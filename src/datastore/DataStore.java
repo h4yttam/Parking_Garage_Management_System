@@ -228,7 +228,7 @@ public class DataStore implements Subject {
         }
         for (Payment payment : payments) {
             if (payment.getTicket() == ticket) {
-                throw new TicketException("This ticket has a payment. Delete or reverse the payment first.");
+                throw new TicketException("A ticket with a completed payment cannot be deleted.");
             }
         }
         tickets.remove(ticket);
@@ -276,13 +276,35 @@ public class DataStore implements Subject {
     checkPaymentRecord(payment);
 
     if (!payment.getTicket().isPaid()) {
-        throw new PaymentException(
-                "A loaded payment must reference a paid ticket.");
+        throw new PaymentException("A loaded payment must reference a paid ticket.");
     }
 
     if (!"Completed".equals(payment.getPaymentStatus())) {
-        throw new PaymentException(
-                "Only completed payments can be loaded.");
+        throw new PaymentException("Only completed payments can be loaded.");
+    }
+
+    double expectedTicketFee;
+
+    try {
+        expectedTicketFee = payment.getTicket().calculateFee();
+    } catch (TicketException ex) {
+        throw new PaymentException(ex.getMessage());
+    }
+
+    if (Math.abs(payment.getTicketFee() - expectedTicketFee) > 0.001) {
+        throw new PaymentException("Stored ticket fee does not match the ticket fee.");
+    }
+
+    double expectedProcessingFee = Math.round(payment.calculateProcessingFee() * 100.0) / 100.0;
+
+    if (Math.abs(payment.getProcessingFee() - expectedProcessingFee) > 0.001) {
+        throw new PaymentException("Invalid payment processing fee.");
+    }
+
+    double expectedTotalAmount = Math.round((expectedTicketFee + expectedProcessingFee) * 100.0) / 100.0;
+
+    if (Math.abs(payment.getTotalAmount() - expectedTotalAmount) > 0.001) {
+        throw new PaymentException("Invalid payment total amount.");
     }
 
     storePayment(payment);
