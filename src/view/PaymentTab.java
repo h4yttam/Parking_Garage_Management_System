@@ -217,17 +217,16 @@ public class PaymentTab extends javafx.scene.control.Tab {
 
             } else if ("Card".equals(methodBox.getValue())) {
 
-                controller.processCardPayment(
-                        ticket.getTicketId(),
-                        cardDigitsField.getText().trim()
-                );
+                controller.processCardPayment(ticket.getTicketId(),cardDigitsField.getText().trim());
 
             } else {
                 showError("Select a valid payment method.");
                 return;
             }
 
-            cardDigitsField.clear();
+        cardDigitsField.clear();
+        ticketBox.getSelectionModel().clearSelection();
+        ticketBox.setValue(null);
 
             showInformation("Payment completed successfully.");
 
