@@ -1,6 +1,6 @@
 # Parking Garage Management System
 
-A JavaFX desktop application developed for the **CMPE313 / ISYE313 Object-Oriented Programming project (Fall 2026–2027).
+A JavaFX desktop application developed for the **CMPE313 / ISYE313 Object-Oriented Programming project (Fall 2026–2027).**
 
 The application manages four connected areas of a parking garage:
 
