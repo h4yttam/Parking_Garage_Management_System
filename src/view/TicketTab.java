@@ -93,9 +93,9 @@ public class TicketTab extends Tab{
         setContent(new VBox(10, form, table, revenueLabel));
 
         controller.addObserver(dataType -> {
-            if ("tickets".equals(dataType) || "spots".equals(dataType)) {
-                refresh();
-            }
+        if ("tickets".equals(dataType)|| "spots".equals(dataType)|| "vehicles".equals(dataType)) {
+        refresh();
+        }
         });
 
         refresh();
