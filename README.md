@@ -83,7 +83,7 @@ Parking_Garage_Management_System/
 │   │   └── PaymentTab.java
 │   └── Main.java
 ├── UML/
-│   └── ParkingGarage_UML.jpg
+│   └── ParkingGarage_UML.png
 └── README.md
 ```
 
@@ -142,7 +142,7 @@ Parking_Garage_Management_System/
 
 The following diagram illustrates the main classes, interfaces, inheritance relationships, and architecture of the Parking Garage Management System.
 
-![Parking Garage Management System UML](UML/ParkingGarage_UML.jpg)
+![Parking Garage Management System UML](UML/ParkingGarage_UML.png)
 
 ## Data files
 
@@ -198,7 +198,7 @@ The locations below refer to the source files in `src/`.
 | **R8 – JavaFX GUI** | `Main.java`, `start()`: creates the `TabPane` and adds the four tabs. `view/VehicleTab.java`, `ParkingSpotTab.java`, `TicketTab.java`, and `PaymentTab.java` provide the module forms, tables, buttons, and lambda event handlers. |
 | **R9 – MVC** | Domain classes are in `model/` and do not import JavaFX. JavaFX interface code is in `view/`; user actions are passed through `controller/`; shared data is held in `datastore/DataStore.java`. |
 | **R10 – Singleton and Observer** | `datastore/DataStore.java`, `getInstance()`: provides the shared store. `DataStore` implements `observer/Subject.java`; tabs register `observer/DataObserver` callbacks through their controllers and refresh after relevant notifications. |
-| **R11 – UML class diagram** | `UML/ParkingGarage_UML.jpg` documents the model classes, their attributes, operations, inheritance, interface implementation, and principal associations. |
+| **R11 – UML class diagram** | `UML/ParkingGarage_UML.png` documents the model classes, their attributes, operations, inheritance, interface implementation, and principal associations. |
 
 **Course:** CMPE313 / ISYE313 — Object-Oriented Programming  
 **Semester:** Fall 2026–2027  
