@@ -38,8 +38,7 @@ public class PaymentController {
         dataStore.processAndAddPayment(payment);
     }
 
-    public void processCardPayment(String ticketId, String cardLastFourDigits)
-            throws PaymentException {
+    public void processCardPayment(String ticketId, String cardLastFourDigits)throws PaymentException {
 
         ParkingTicket ticket = dataStore.getTicket(ticketId);
 
@@ -52,7 +51,9 @@ public class PaymentController {
 
         dataStore.processAndAddPayment(payment);
     }
-
+    public void deletePayment(String paymentId) throws PaymentException {
+    dataStore.deletePayment(paymentId);
+    }
     public ArrayList<ParkingTicket> getTickets() {
         return dataStore.getTickets();
     }

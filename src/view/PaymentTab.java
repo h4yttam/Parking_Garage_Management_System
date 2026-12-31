@@ -71,6 +71,8 @@ public class PaymentTab extends javafx.scene.control.Tab {
 
         Button processButton = new Button("Process Payment");
         processButton.setOnAction(e -> onProcessPayment());
+        Button deleteButton = new Button("Delete");
+        deleteButton.setOnAction(e -> onDelete());
 
         GridPane form = new GridPane();
         form.setHgap(10);
@@ -93,14 +95,9 @@ public class PaymentTab extends javafx.scene.control.Tab {
                 totalAmountLabel
         );
 
-        VBox root = new VBox(
-                10,
-                form,
-                processButton,
-                feeInformation,
-                table
-        );
+       HBox buttons = new HBox(10, processButton, deleteButton);
 
+        VBox root = new VBox(10,form,buttons,feeInformation,table);
         root.setPadding(new Insets(10));
 
         setContent(root);
@@ -240,7 +237,21 @@ public class PaymentTab extends javafx.scene.control.Tab {
             showError(ex.getMessage());
         }
     }
+    private void onDelete() {
+    Payment selected = table.getSelectionModel().getSelectedItem();
 
+    if (selected == null) {
+        showError("Select a payment first.");
+        return;
+    }
+
+    try {
+        controller.deletePayment(selected.getPaymentId());
+
+        }catch (PaymentException ex) {
+        showError(ex.getMessage());
+        }
+        }
     public void refresh() {
 
         table.getItems().setAll(controller.getPayments());
