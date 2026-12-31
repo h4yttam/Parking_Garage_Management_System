@@ -36,6 +36,10 @@ public class ParkingSpotTab extends Tab {
 
          reservedPlateField.setVisible(reserved);
         reservedPlateField.setManaged(reserved);
+          if (!reserved) {
+        reservationNameField.clear();
+        reservedPlateField.clear();
+        }
     });
 
         TableColumn<ParkingSpot, String> idCol = new TableColumn<>("ID");
@@ -44,9 +48,37 @@ public class ParkingSpotTab extends Tab {
         typeCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getClass().getSimpleName()));
         TableColumn<ParkingSpot, String> freeCol = new TableColumn<>("Available");
         freeCol.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().isOccupied() ? "No": "Yes" ));
+        TableColumn<ParkingSpot, String> reservationCol =new TableColumn<>("Reservation Name");
+
+        reservationCol.setCellValueFactory(d -> {
+        ParkingSpot spot = d.getValue();
+
+        if (spot instanceof ReservedSpot) {
+        return new SimpleStringProperty(
+                ((ReservedSpot) spot).getReservationName());
+        }
+
+    return new SimpleStringProperty("-");
+    });
+
+    TableColumn<ParkingSpot, String> plateCol =
+        new TableColumn<>("Reserved Plate");
+
+    plateCol.setCellValueFactory(d -> {
+        ParkingSpot spot = d.getValue();
+
+    if (spot instanceof ReservedSpot) {
+        return new SimpleStringProperty(
+                ((ReservedSpot) spot).getReservedPlateNumber());
+    }
+
+    return new SimpleStringProperty("-");
+    });
         table.getColumns().add(idCol);
         table.getColumns().add(typeCol);
         table.getColumns().add(freeCol);
+        table.getColumns().add(reservationCol);
+        table.getColumns().add(plateCol);
 
         Button addButton = new Button("Add");
         addButton.setOnAction(e -> onAdd());
