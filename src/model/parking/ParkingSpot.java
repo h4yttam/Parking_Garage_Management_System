@@ -47,4 +47,8 @@ public abstract class ParkingSpot implements Describable {
     public abstract double getRateMultiplier();
 
     public abstract boolean canAccommodate(Vehicle vehicle);
+    @Override
+    public String toString() {
+    return getDescription();
+    }
 }

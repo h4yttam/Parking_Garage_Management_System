@@ -341,7 +341,12 @@ public class FileManager {
                     LocalDateTime entryTime =LocalDateTime.parse(values.get(4));
 
                     String exitValue = values.get(5);
-                    boolean paid = Boolean.parseBoolean(values.get(6));
+                    String paidValue = values.get(6);
+                    if (!"true".equalsIgnoreCase(paidValue) && !"false".equalsIgnoreCase(paidValue)) {
+                             throw new IllegalArgumentException("Invalid ticket payment status.");
+                    }
+
+                    boolean paid = Boolean.parseBoolean(paidValue);
 
                     Vehicle vehicle = dataStore.getVehicle(vehicleId);
                     ParkingSpot spot = dataStore.getParkingSpot(spotId);
