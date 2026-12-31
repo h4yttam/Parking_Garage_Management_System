@@ -30,6 +30,7 @@ Application data is stored in CSV files. The project uses Java, JavaFX, object-o
 - `java.time` for ticket and payment dates
 - Eclipse project structure
 - No database and no third-party libraries
+- Custom JavaFX styling through `src/style.css` 
 
 The model classes contain the parking-domain data and business rules. JavaFX controls are kept in the view layer; the model package does not import JavaFX.
 
@@ -82,6 +83,7 @@ Parking_Garage_Management_System/
 │   │   ├── TicketTab.java
 │   │   └── PaymentTab.java
 │   └── Main.java
+│   └── style.css
 ├── UML/
 │   └── ParkingGarage_UML.png
 └── README.md
