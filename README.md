@@ -9,7 +9,7 @@ The application manages four connected areas of a parking garage:
 - Parking ticket creation, closing, and fee calculation
 - Cash and card payment processing
 
-Application data is stored in CSV files. The project uses Java, JavaFX, object-oriented programming, MVC separation, a Singleton `DataStore`, and the Observer pattern. It does not use a database or third-party libraries.
+Application data is stored in CSV files. The project demonstrates object-oriented programming, MVC separation, the Singleton pattern, and the Observer pattern.
 
 ## Team 25
 
@@ -20,30 +20,40 @@ Application data is stored in CSV files. The project uses Java, JavaFX, object-o
 | 22312046 | Haitam Bouzid | Parking Ticket Management | File I/O |
 | 22309226 | Hassan Elbouchouari | Payment Management | Main window and `TabPane` |
 
+## Technologies and Project Rules
 
-
-## Technologies and project rules
-
-- Java and JavaFX
-- JavaFX Controls
+- Java 25
+- JavaFX 25 and JavaFX Controls
 - CSV/text-file persistence using Java standard-library I/O
 - `java.time` for ticket and payment dates
-- Eclipse project structure
-- No database and no third-party libraries
-- Custom JavaFX styling through `src/style.css` 
+- Eclipse IDE project structure
+- No database
+- JavaFX is used for the graphical user interface; the remaining application logic uses the Java standard library.
+- Custom JavaFX styling through `src/style.css`
 
 The model classes contain the parking-domain data and business rules. JavaFX controls are kept in the view layer; the model package does not import JavaFX.
 
-## Project structure
+## Project Structure
 
 ```text
 Parking_Garage_Management_System/
+├── .settings/
+│   ├── org.eclipse.core.resources.prefs
+│   └── org.eclipse.jdt.core.prefs
 ├── data/
 │   ├── vehicles.csv
 │   ├── parking_spots.csv
 │   ├── tickets.csv
 │   └── payments.csv
 ├── src/
+│   ├── controller/
+│   │   ├── VehicleController.java
+│   │   ├── ParkingSpotController.java
+│   │   ├── TicketController.java
+│   │   └── PaymentController.java
+│   ├── datastore/
+│   │   ├── DataStore.java
+│   │   └── FileManager.java
 │   ├── model/
 │   │   ├── Describable.java
 │   │   ├── vehicle/
@@ -66,14 +76,6 @@ Parking_Garage_Management_System/
 │   │       ├── CashPayment.java
 │   │       ├── CardPayment.java
 │   │       └── PaymentException.java
-│   ├── controller/
-│   │   ├── VehicleController.java
-│   │   ├── ParkingSpotController.java
-│   │   ├── TicketController.java
-│   │   └── PaymentController.java
-│   ├── datastore/
-│   │   ├── DataStore.java
-│   │   └── FileManager.java
 │   ├── observer/
 │   │   ├── DataObserver.java
 │   │   └── Subject.java
@@ -82,26 +84,29 @@ Parking_Garage_Management_System/
 │   │   ├── ParkingSpotTab.java
 │   │   ├── TicketTab.java
 │   │   └── PaymentTab.java
-│   └── Main.java
+│   ├── Main.java
 │   └── style.css
 ├── UML/
 │   └── ParkingGarage_UML.png
+├── .classpath
+├── .gitignore
+├── .project
 └── README.md
 ```
 
-## How the application works
+## How the Application Works
 
-1. **Register vehicles.** A vehicle is registered as either a `Car` or a `Motorcycle`.
-2. **Create parking spots.** A spot is either a `RegularSpot` or a `ReservedSpot`.
-3. **Issue a ticket.** The user selects a registered vehicle, an available compatible spot, and a ticket type (`Hourly` or `Daily`). The ticket stores references to the actual `Vehicle` and `ParkingSpot` objects.
-4. **Close the ticket.** Closing records the exit time and releases the parking spot.
-5. **Calculate the parking fee.** The selected ticket subclass calculates its own fee.
-6. **Process payment.** A closed, unpaid ticket can be paid using cash or card. A successful payment marks the ticket as paid.
-7. **Persist the data.** `FileManager` loads CSV data when the application starts and saves the data when the main window closes.
+1. **Register vehicles:** A vehicle is registered as either a `Car` or a `Motorcycle`.
+2. **Create parking spots:** A spot is either a `RegularSpot` or a `ReservedSpot`.
+3. **Issue a ticket:** The user selects a registered vehicle, an available compatible spot, and a ticket type (`Hourly` or `Daily`). The ticket stores references to the actual `Vehicle` and `ParkingSpot` objects.
+4. **Close the ticket:** Closing records the exit time and releases the parking spot.
+5. **Calculate the parking fee:** The selected ticket subclass calculates its own fee.
+6. **Process payment:** A closed, unpaid ticket can be paid using cash or card. A successful payment marks the ticket as paid.
+7. **Persist the data:** `FileManager` loads CSV data when the application starts and saves the data when the main window closes.
 
-## Main business rules
+## Main Business Rules
 
-### Vehicles and rates
+### Vehicles and Rates
 
 - Vehicle IDs, plate numbers, and brands must not be empty.
 - Plate numbers are normalized to uppercase and cannot contain spaces.
@@ -109,7 +114,7 @@ Parking_Garage_Management_System/
 - A motorcycle supports an engine capacity from 1 to 2500 cc. Its hourly rate is 50% of the base rate up to 250 cc, and 75% above 250 cc.
 - Vehicle IDs and plate numbers must be unique in the `DataStore`.
 
-### Parking spots
+### Parking Spots
 
 - A regular spot accepts a non-null vehicle when the spot is available.
 - A reserved spot accepts only a vehicle whose normalized plate number matches the reserved plate number.
@@ -117,7 +122,7 @@ Parking_Garage_Management_System/
 - An occupied spot cannot be occupied again or deleted.
 - Closing a ticket releases its spot.
 
-### Tickets and fees
+### Tickets and Fees
 
 - A ticket must reference a registered vehicle and a registered parking spot.
 - Exit time must be later than entry time.
@@ -146,7 +151,7 @@ The following diagram illustrates the main classes, interfaces, inheritance rela
 
 ![Parking Garage Management System UML](UML/ParkingGarage_UML.png)
 
-## Data files
+## Data Files
 
 The application uses these files inside the `data/` directory:
 
@@ -161,47 +166,65 @@ Relationships are saved using object IDs. During loading, vehicles and parking s
 
 A missing CSV file is treated as an empty data source. Invalid individual records are reported to the error output and skipped rather than terminating the whole load operation.
 
-## Running the project in Eclipse
+## Running the Project in Eclipse
 
-1. Make sure a JDK and a compatible JavaFX SDK are installed.
-2. Open Eclipse and import the project folder as an existing Java project.
-3. Configure the JavaFX library / JavaFX Controls module for the project. The exact VM arguments depend on where the JavaFX SDK is installed on the computer.
-4. Confirm that the `src` folder is on the build path.
-5. Run `src/Main.java` as a Java application.
-6. Keep the `data/` directory in the project working directory. The application reads from it at startup and saves to it when the main window is closed.
+### Requirements
 
-The project plan specifically requires a final run in Eclipse on a lab computer. The README does not claim that this environment test has been completed.
+- JDK 25
+- JavaFX SDK 25
+- Eclipse IDE for Java Developers
+
+### Setup
+
+1. Install JDK 25 and configure it in Eclipse.
+2. Download and extract the JavaFX SDK 25.
+3. Import the project folder into Eclipse as an existing Java project.
+4. Configure JDK 25 as the project's JRE.
+5. Add the JavaFX SDK libraries to the project's build path. The provided `.classpath` references an Eclipse User Library named `JavaFX-25`; create this library under **Window → Preferences → Java → Build Path → User Libraries** and add all JAR files from the JavaFX SDK's `lib` directory.
+6. Open the Run Configurations for `Main.java` and add the following VM arguments, replacing the path with the location of your JavaFX SDK:
+
+   ```text
+   --module-path "PATH_TO_JAVAFX_SDK/lib" --add-modules javafx.controls --enable-native-access=javafx.graphics
+   ```
+
+7. Set the working directory to the project root, where the `data/` directory is located.
+8. Run `Main.java` as a Java application.
+
+**Note:** JavaFX SDK paths depend on the local installation and must be configured separately on each computer. The JDK and JavaFX SDK are not included in this repository.
+
+The `data/` directory must remain in the project root because the application reads and writes its CSV files using relative paths.
 
 ## Architecture
 
 The project follows a simple MVC structure:
 
 - **Model:** `Vehicle`, `ParkingSpot`, `ParkingTicket`, `Payment`, their subclasses, and their custom exceptions contain the domain state and business rules.
-- **View:** the four JavaFX tab classes display forms and tables and handle user actions.
-- **Controller:** the four controller classes connect view actions to the `DataStore` and model objects.
+- **View:** The four JavaFX tab classes display forms and tables and handle user actions.
+- **Controller:** The four controller classes connect view actions to the `DataStore` and model objects.
 - **Data storage:** `DataStore` holds the in-memory collections. `FileManager` reads and writes CSV files.
 - **Observer:** `DataStore` notifies registered observers when vehicles, spots, tickets, or payments change, allowing the relevant tabs to refresh.
 
 `Describable` is implemented by `Vehicle` and `ParkingSpot`.
 
-## Requirement map (R1–R11)
+## Requirement Map (R1–R11)
 
-The locations below refer to the source files in `src/`.
+The following table identifies the source files and methods where each course requirement is implemented.
 
-| Requirement | Implementation in this project |
+| Requirement | Where to find it |
 |---|---|
-| **R1 – Encapsulation** | Model state is stored in private fields. Constructors and setters validate input in `model/vehicle/Vehicle.java`, `Car.java`, `Motorcycle.java`, `model/parking/ParkingSpot.java`, `ReservedSpot.java`, `model/ticket/ParkingTicket.java`, and `model/payment/Payment.java` / `CardPayment.java`. |
-| **R2 – Inheritance and abstraction** | `Vehicle` → `Car`, `Motorcycle`; `ParkingSpot` → `RegularSpot`, `ReservedSpot`; `ParkingTicket` → `HourlyTicket`, `DailyTicket`; `Payment` → `CashPayment`, `CardPayment`. Each subclass constructor calls `super(...)` and overrides the relevant abstract behavior. |
-| **R3 – Polymorphism** | `datastore/DataStore.java`, `getExpectedRevenue()`: iterates over `ParkingTicket` objects and calls `ticket.calculateFee()`. `view/TicketTab.java`, `refresh()`: displays the returned expected-revenue value. |
-| **R4 – Interface** | `model/Describable.java`; implemented by `model/vehicle/Vehicle.java` and `model/parking/ParkingSpot.java`. |
-| **R5 – Collections and generics** | `datastore/DataStore.java`: typed `ArrayList` and `HashMap` collections for vehicles, parking spots, tickets, payments, and observers. |
-| **R6 – Exceptions** | `VehicleException`, `ParkingSpotException`, `TicketException`, and `PaymentException` are defined in their respective model packages. Model/controller operations throw these exceptions; the JavaFX tabs catch errors and display `Alert` dialogs. |
+| **R1 – Encapsulation** | Private attributes and validation in `model/vehicle/Vehicle.java`: constructor, `setBrand()`, `setVehicleId()`, and `setPlateNumber()`; `model/vehicle/Car.java`: constructor and `setNumberOfDoors()`; `model/vehicle/Motorcycle.java`: constructor and `setEngineCapacity()`; `model/parking/ParkingSpot.java`: constructor and `setSpotId()`; `model/parking/ReservedSpot.java`: constructor, `setReservationName()`, and `setReservedPlateNumber()`; `model/ticket/ParkingTicket.java`: constructor and `closeTicket()`; `model/payment/Payment.java` and `CardPayment.java`: constructors and validation. |
+| **R2 – Inheritance and Abstraction** | `model/vehicle/Vehicle.java` → `Car.java`, `Motorcycle.java`; `model/parking/ParkingSpot.java` → `RegularSpot.java`, `ReservedSpot.java`; `model/ticket/ParkingTicket.java` → `HourlyTicket.java`, `DailyTicket.java`; `model/payment/Payment.java` → `CashPayment.java`, `CardPayment.java`. Subclasses implement or override abstract methods such as `getHourlyRate()`, `canAccommodate()`, `calculateFee()`, and `processPayment()`. |
+| **R3 – Polymorphism** | `datastore/DataStore.java`, `getExpectedRevenue()`: iterates over the `ArrayList<ParkingTicket>` and calls `ticket.calculateFee()`, executing the appropriate overridden method in `HourlyTicket` or `DailyTicket`. |
+| **R4 – Interface** | `model/Describable.java`, `getDescription()`; implemented by `model/vehicle/Vehicle.java` and `model/parking/ParkingSpot.java`. |
+| **R5 – Collections and Generics** | `datastore/DataStore.java`: typed `ArrayList` collections for vehicles, parking spots, tickets, payments, and observers; typed `HashMap` collections for retrieving vehicles, spots, tickets, and payments by ID. |
+| **R6 – Exceptions** | Custom exceptions: `model/vehicle/VehicleException.java`, `model/parking/ParkingSpotException.java`, `model/ticket/TicketException.java`, and `model/payment/PaymentException.java`. They are thrown by model and controller operations and caught in `view/VehicleTab.java`, `ParkingSpotTab.java`, `TicketTab.java`, and `PaymentTab.java`, where error alerts are displayed. |
 | **R7 – File I/O** | `datastore/FileManager.java`: `loadAll()`, `saveAll()`, `loadVehicles()`, `saveVehicles()`, `loadParkingSpots()`, `saveParkingSpots()`, `loadTickets()`, `saveTickets()`, `loadPayments()`, and `savePayments()`. |
-| **R8 – JavaFX GUI** | `Main.java`, `start()`: creates the `TabPane` and adds the four tabs. `view/VehicleTab.java`, `ParkingSpotTab.java`, `TicketTab.java`, and `PaymentTab.java` provide the module forms, tables, buttons, and lambda event handlers. |
-| **R9 – MVC** | Domain classes are in `model/` and do not import JavaFX. JavaFX interface code is in `view/`; user actions are passed through `controller/`; shared data is held in `datastore/DataStore.java`. |
-| **R10 – Singleton and Observer** | `datastore/DataStore.java`, `getInstance()`: provides the shared store. `DataStore` implements `observer/Subject.java`; tabs register `observer/DataObserver` callbacks through their controllers and refresh after relevant notifications. |
-| **R11 – UML class diagram** | `UML/ParkingGarage_UML.png` documents the model classes, their attributes, operations, inheritance, interface implementation, and principal associations. |
+| **R8 – JavaFX GUI** | `Main.java`, `start()`: creates the main window and `TabPane`, adding `VehicleTab`, `ParkingSpotTab`, `TicketTab`, and `PaymentTab`. Each tab uses JavaFX controls and lambda event handlers, for example `VehicleTab.java`, `setOnAction()` handlers and `onAdd()`. |
+| **R9 – MVC** | `model/`: domain classes and business rules; `view/`: JavaFX tabs and user interface; `controller/`: `VehicleController`, `ParkingSpotController`, `TicketController`, and `PaymentController`; `datastore/DataStore.java`: shared application data. |
+| **R10 – Singleton and Observer** | `datastore/DataStore.java`: private constructor and `getInstance()` implement Singleton. `DataStore` implements `observer/Subject.java` through `addObserver()`, `removeObserver()`, and `notifyObservers()`. The four view tabs register observers through their controllers and refresh when data changes. |
+| **R11 – UML Class Diagram** | `UML/ParkingGarage_UML.png`: documents the project's classes, attributes, methods, inheritance, interface implementation, and principal associations. |
+---
 
 **Course:** CMPE313 / ISYE313 — Object-Oriented Programming  
 **Semester:** Fall 2026–2027  
-**Team:** 25  
+**Team:** 25

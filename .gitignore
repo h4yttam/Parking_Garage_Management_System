@@ -1,14 +1,15 @@
-# Java compiled files
+# Java compiled output
 *.class
 bin/
+out/
+target/
 
 # Eclipse workspace metadata
 .metadata/
 
+# IDE settings not shared by the project
+.vscode/
+
 # Operating system files
 .DS_Store
 Thumbs.db
-
-.vscode/
-out/
-bin/
