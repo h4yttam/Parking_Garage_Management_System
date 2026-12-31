@@ -48,9 +48,6 @@ public class Main extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        primaryStage.setTitle("Parking Garage Management System");
-        primaryStage.setScene(scene);
-        primaryStage.show();
         primaryStage.setOnCloseRequest(event -> {
             try {
                 fileManager.saveAll();
